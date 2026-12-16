@@ -1,56 +1,39 @@
-# Tiny Tapeout project information
+# Tiny Tapeout SKY130 project; physical implementation not yet verified.
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
-
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
-
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  title: "VLSI Group E Vending Machine"
+  author: "VLSI Group E"
+  discord: ""
+  description: "Three-product vending machine FSM with promo, stock and refund"
+  language: "Verilog"
+  clock_hz: 1000000
+  tiles: "2x2"
+  top_module: "tt_um_vlsi_group_e_vending"
   source_files:
     - "project.v"
-
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+    - "vending_core.v"
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
-
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
-
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
-# Do not change!
+  ui[0]: "PRODUCT_0"
+  ui[1]: "PRODUCT_1"
+  ui[2]: "COIN_0"
+  ui[3]: "COIN_1"
+  ui[4]: "PROMO"
+  ui[5]: "SERVICE"
+  ui[6]: "INSERT_PULSE"
+  ui[7]: "BUY_PULSE"
+  uo[0]: "AMOUNT_0"
+  uo[1]: "AMOUNT_1"
+  uo[2]: "AMOUNT_2"
+  uo[3]: "AMOUNT_3"
+  uo[4]: "DISPENSE"
+  uo[5]: "STATE_0"
+  uo[6]: "STATE_1"
+  uo[7]: "STATE_2"
+  uio[0]: "CANCEL_PULSE_IN"
+  uio[1]: "PROMO_LOCK_OUT"
+  uio[2]: "PRODUCT_OUT_0"
+  uio[3]: "PRODUCT_OUT_1"
+  uio[4]: "ERROR_0"
+  uio[5]: "ERROR_1"
+  uio[6]: "ERROR_2"
+  uio[7]: "ERROR_3"
 yaml_version: 6
